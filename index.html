@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAEN LANDO-ASR 3 — Outil de Dimensionnement Télécom</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f3ee;
+    --cream: #ede9df;
+    --accent: #c0392b;
+    --accent2: #1a3a5c;
+    --gold: #b8860b;
+    --mono: #2c3e50;
+    --border: #c8c2b4;
+    --card: #ffffff;
+    --success: #1a6b3c;
+    --warn: #7a3b00;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–paper);
+color: var(–ink);
+font-family: ‘DM Sans’, sans-serif;
+min-height: 100vh;
+background-image:
+radial-gradient(ellipse at 0% 0%, rgba(192,57,43,0.06) 0%, transparent 50%),
+radial-gradient(ellipse at 100% 100%, rgba(26,58,92,0.06) 0%, transparent 50%),
+url(“data:image/svg+xml,%3Csvg width=‘60’ height=‘60’ viewBox=‘0 0 60 60’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cg fill=‘none’ fill-rule=‘evenodd’%3E%3Cg fill=’%23c8c2b4’ fill-opacity=‘0.15’%3E%3Cpath d=‘M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z’/%3E%3C/g%3E%3C/g%3E%3C/svg%3E”);
+}
+
+/* HEADER */
+header {
+background: var(–ink);
+color: var(–paper);
+padding: 0;
+position: relative;
+overflow: hidden;
+}
+.header-inner {
+max-width: 1100px;
+margin: 0 auto;
+padding: 40px 40px 32px;
+display: flex;
+align-items: flex-end;
+justify-content: space-between;
+gap: 20px;
+flex-wrap: wrap;
+}
+.brand-block h1 {
+font-family: ‘DM Serif Display’, serif;
+font-size: clamp(2.4rem, 5vw, 3.8rem);
+letter-spacing: -1px;
+line-height: 1;
+color: var(–paper);
+}
+.brand-block h1 span {
+color: var(–accent);
+}
+.brand-block .tagline {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.72rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: #aaa49a;
+margin-top: 8px;
+}
+.author-badge {
+text-align: right;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.7rem;
+color: #aaa49a;
+letter-spacing: 0.12em;
+line-height: 1.8;
+}
+.author-badge strong {
+display: block;
+font-size: 0.88rem;
+color: var(–paper);
+font-weight: 600;
+}
+.header-accent {
+position: absolute;
+right: 0; top: 0; bottom: 0;
+width: 6px;
+background: var(–accent);
+}
+
+/* NAV TABS */
+.tabs-bar {
+background: var(–ink);
+border-top: 1px solid #222;
+}
+.tabs-inner {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 40px;
+display: flex;
+gap: 2px;
+}
+.tab-btn {
+padding: 12px 22px;
+background: none;
+border: none;
+color: #888;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.73rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+border-bottom: 3px solid transparent;
+position: relative;
+top: 1px;
+}
+.tab-btn.active {
+color: var(–paper);
+border-bottom-color: var(–accent);
+}
+.tab-btn:hover:not(.active) { color: #ccc; }
+
+/* MAIN */
+main {
+max-width: 1100px;
+margin: 0 auto;
+padding: 40px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* CARDS */
+.card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 4px;
+overflow: hidden;
+box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.card-header {
+padding: 18px 24px 14px;
+border-bottom: 1px solid var(–cream);
+background: var(–cream);
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.card-header h3 {
+font-family: ‘DM Serif Display’, serif;
+font-size: 1.15rem;
+color: var(–ink);
+}
+.card-header .icon {
+width: 28px; height: 28px;
+background: var(–accent);
+border-radius: 3px;
+display: flex; align-items: center; justify-content: center;
+color: white; font-size: 0.9rem; flex-shrink: 0;
+}
+.card-body { padding: 24px; }
+
+/* GRID LAYOUTS */
+.calc-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 28px;
+margin-bottom: 28px;
+}
+@media(max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+
+/* FORM ELEMENTS */
+.field-group {
+margin-bottom: 20px;
+}
+.field-group:last-child { margin-bottom: 0; }
+label {
+display: block;
+font-size: 0.78rem;
+font-weight: 600;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(–mono);
+margin-bottom: 7px;
+}
+label .hint {
+font-weight: 400;
+color: #888;
+text-transform: none;
+letter-spacing: 0;
+font-size: 0.75rem;
+}
+input[type=“number”], input[type=“text”], select {
+width: 100%;
+padding: 11px 14px;
+border: 1.5px solid var(–border);
+border-radius: 3px;
+background: var(–paper);
+color: var(–ink);
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 1rem;
+transition: border-color 0.2s, box-shadow 0.2s;
+outline: none;
+}
+input:focus, select:focus {
+border-color: var(–accent2);
+box-shadow: 0 0 0 3px rgba(26,58,92,0.1);
+}
+input[type=“number”]::-webkit-inner-spin-button { opacity: 1; }
+
+.unit-row {
+display: flex; align-items: center; gap: 8px;
+}
+.unit-row input { flex: 1; }
+.unit-label {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.8rem;
+color: #888;
+white-space: nowrap;
+padding: 11px 0;
+min-width: 40px;
+}
+
+/* BUTTONS */
+.btn {
+padding: 13px 28px;
+border: none;
+border-radius: 3px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.82rem;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.18s;
+}
+.btn-primary {
+background: var(–accent);
+color: white;
+}
+.btn-primary:hover { background: #a93226; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(192,57,43,0.3); }
+.btn-secondary {
+background: var(–accent2);
+color: white;
+}
+.btn-secondary:hover { background: #142d4a; }
+.btn-ghost {
+background: transparent;
+color: var(–ink);
+border: 1.5px solid var(–border);
+}
+.btn-ghost:hover { background: var(–cream); }
+.btn-row {
+display: flex; gap: 12px; flex-wrap: wrap;
+margin-top: 8px;
+}
+
+/* RESULT DISPLAY */
+.result-panel {
+background: var(–ink);
+color: var(–paper);
+border-radius: 4px;
+padding: 24px;
+margin-top: 4px;
+position: relative;
+overflow: hidden;
+}
+.result-panel::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: linear-gradient(90deg, var(–accent), var(–gold));
+}
+.result-main {
+display: flex;
+align-items: flex-end;
+gap: 6px;
+margin-bottom: 4px;
+}
+.result-number {
+font-family: ‘DM Serif Display’, serif;
+font-size: 3.5rem;
+color: #f0ebe0;
+line-height: 1;
+transition: all 0.4s;
+}
+.result-unit {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.9rem;
+color: #aaa49a;
+padding-bottom: 8px;
+}
+.result-label {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #888;
+margin-bottom: 16px;
+}
+.result-details {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 12px;
+border-top: 1px solid #222;
+padding-top: 16px;
+}
+.detail-item { text-align: center; }
+.detail-val {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 1.1rem;
+font-weight: 600;
+color: var(–gold);
+}
+.detail-key {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.64rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: #666;
+margin-top: 3px;
+}
+.result-status {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+padding: 4px 10px;
+border-radius: 2px;
+margin-bottom: 10px;
+}
+.status-ok { background: rgba(26,107,60,0.25); color: #5dba7d; }
+.status-warn { background: rgba(122,59,0,0.25); color: #e8a245; }
+.status-idle { background: rgba(100,100,100,0.15); color: #888; }
+
+/* TABLE */
+.table-wrapper { overflow-x: auto; }
+table {
+width: 100%;
+border-collapse: collapse;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.82rem;
+}
+thead tr {
+background: var(–ink);
+color: var(–paper);
+}
+thead th {
+padding: 10px 14px;
+text-align: left;
+font-size: 0.68rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+font-weight: 600;
+}
+tbody tr { border-bottom: 1px solid var(–cream); transition: background 0.15s; }
+tbody tr:hover { background: var(–cream); }
+tbody tr:nth-child(even) { background: #fafaf7; }
+tbody tr:nth-child(even):hover { background: var(–cream); }
+tbody td { padding: 10px 14px; }
+.td-highlight { color: var(–accent); font-weight: 600; }
+.td-match { color: var(–success); }
+.td-diff { color: var(–warn); }
+.badge {
+display: inline-block;
+padding: 2px 8px;
+border-radius: 2px;
+font-size: 0.68rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+font-weight: 600;
+}
+.badge-green { background: rgba(26,107,60,0.12); color: var(–success); }
+.badge-red { background: rgba(192,57,43,0.12); color: var(–accent); }
+
+/* PROGRESS BAR */
+.progress-bar-wrap {
+height: 6px;
+background: var(–cream);
+border-radius: 3px;
+margin-top: 8px;
+overflow: hidden;
+}
+.progress-bar-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–accent2), var(–accent));
+border-radius: 3px;
+transition: width 0.6s ease;
+width: 0%;
+}
+
+/* ALGO SECTION */
+.algo-block {
+background: var(–ink);
+color: #c8d8e8;
+padding: 20px 24px;
+border-radius: 3px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.82rem;
+line-height: 1.7;
+overflow-x: auto;
+margin: 16px 0;
+}
+.algo-block .kw { color: #e8a245; }
+.algo-block .fn { color: #7ec8e3; }
+.algo-block .cm { color: #4a6580; font-style: italic; }
+.algo-block .num { color: #98d982; }
+.formula-box {
+border: 2px solid var(–accent);
+border-radius: 4px;
+padding: 18px 22px;
+margin: 16px 0;
+background: rgba(192,57,43,0.04);
+text-align: center;
+}
+.formula-box .formula {
+font-family: ‘DM Serif Display’, serif;
+font-size: 1.3rem;
+color: var(–ink);
+line-height: 1.6;
+}
+.formula-caption {
+font-size: 0.75rem;
+color: #888;
+margin-top: 8px;
+font-family: ‘IBM Plex Mono’, monospace;
+letter-spacing: 0.06em;
+}
+.section-head {
+font-family: ‘DM Serif Display’, serif;
+font-size: 1.45rem;
+color: var(–ink);
+margin: 28px 0 10px;
+border-bottom: 2px solid var(–cream);
+padding-bottom: 8px;
+}
+.section-head:first-child { margin-top: 0; }
+p.body-text {
+color: #444;
+line-height: 1.75;
+font-size: 0.92rem;
+margin-bottom: 12px;
+}
+.info-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 16px;
+margin: 16px 0;
+}
+.info-card {
+background: var(–cream);
+border-radius: 3px;
+padding: 16px 18px;
+border-left: 3px solid var(–accent2);
+}
+.info-card h4 {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.72rem;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+color: var(–accent2);
+margin-bottom: 6px;
+}
+.info-card p {
+font-size: 0.85rem;
+color: #555;
+line-height: 1.5;
+}
+
+/* DIVIDER */
+.divider {
+height: 1px;
+background: var(–border);
+margin: 28px 0;
+opacity: 0.5;
+}
+.section-label {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.68rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: #aaa;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.section-label::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: var(–border);
+}
+
+/* SIMULATION TABLE */
+.sim-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 20px;
+}
+.counter-display {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.75rem;
+color: #888;
+letter-spacing: 0.08em;
+}
+.counter-display strong {
+color: var(–accent);
+font-size: 1rem;
+}
+
+/* TOOLTIP */
+.tooltip-wrap { position: relative; display: inline-block; }
+.tooltip-wrap .tooltip {
+position: absolute;
+bottom: calc(100% + 6px);
+left: 50%; transform: translateX(-50%);
+background: var(–ink);
+color: var(–paper);
+padding: 6px 10px;
+border-radius: 3px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.68rem;
+letter-spacing: 0.05em;
+white-space: nowrap;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.2s;
+z-index: 10;
+}
+.tooltip-wrap:hover .tooltip { opacity: 1; }
+
+/* ANIMATION */
+@keyframes fadeSlide {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeSlide 0.35s ease both; }
+
+/* FOOTER */
+footer {
+background: var(–ink);
+color: #666;
+text-align: center;
+padding: 20px 40px;
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 0.68rem;
+letter-spacing: 0.08em;
+margin-top: 60px;
+}
+footer a { color: var(–gold); text-decoration: none; }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-block">
+      <h1>BRAEN LANDO-<span>ASR 3</span></h1>
+      <div class="tagline">Dimensionnement des canaux télécom · Formule d'Erlang B</div>
+    </div>
+    <div class="author-badge">
+      <strong>Plateforme de Télécommunications</strong>
+      Dimensionnement &amp; Analyse de Trafic<br>
+      Formule d'Erlang B · Monte Carlo
+    </div>
+  </div>
+  <div class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" onclick="switchTab('calc')">⊞ Calculateur</button>
+      <button class="tab-btn" onclick="switchTab('sim')">⊙ Simulation Monte Carlo</button>
+      <button class="tab-btn" onclick="switchTab('compare')">⊜ Tableau Comparatif</button>
+      <button class="tab-btn" onclick="switchTab('algo')">⊛ Algorithme & Rapport</button>
+    </div>
+  </div>
+  <div class="header-accent"></div>
+</header>
+
+<main>
+
+<!-- ========== TAB: CALCULATEUR ========== -->
+
+<div id="tab-calc" class="tab-panel active">
+
+  <div class="calc-grid">
+    <!-- INPUT CARD -->
+    <div class="card animate-in">
+      <div class="card-header">
+        <div class="icon">⊞</div>
+        <h3>Paramètres d'entrée</h3>
+      </div>
+      <div class="card-body">
+
+```
+    <div class="field-group">
+      <label>Intensité de trafic A <span class="hint">— en Erlang</span></label>
+      <div class="unit-row">
+        <input type="number" id="traffic" value="5" min="0.1" max="200" step="0.1" oninput="onInputChange()">
+        <span class="unit-label">Erl</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Probabilité de rejet B <span class="hint">— en %</span></label>
+      <div class="unit-row">
+        <input type="number" id="blocking" value="2" min="0.001" max="50" step="0.001" oninput="onInputChange()">
+        <span class="unit-label">%</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Mode de calcul</label>
+      <select id="calcMode" onchange="onInputChange()">
+        <option value="channels">Trouver N canaux (A et B donnés)</option>
+        <option value="blocking">Calculer B (A et N donnés)</option>
+        <option value="traffic">Trouver A max (N et B donnés)</option>
+      </select>
+    </div>
+
+    <div id="extra-field" class="field-group" style="display:none">
+      <label id="extra-label">Nombre de canaux N</label>
+      <div class="unit-row">
+        <input type="number" id="extra-val" value="8" min="1" max="300" step="1" oninput="onInputChange()">
+        <span class="unit-label" id="extra-unit">can.</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="calculate()">▶ Calculer</button>
+      <button class="btn btn-ghost" onclick="resetForm()">↺ Réinitialiser</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT CARD -->
+<div class="card animate-in" style="animation-delay:.08s">
+  <div class="card-header">
+    <div class="icon">◎</div>
+    <h3>Résultat Erlang B</h3>
+  </div>
+  <div class="card-body" style="padding:0">
+    <div class="result-panel" id="result-panel">
+      <div class="result-status status-idle" id="result-status">⊙ En attente de calcul</div>
+      <div class="result-main">
+        <div class="result-number" id="result-number">—</div>
+        <div class="result-unit" id="result-unit">canaux</div>
+      </div>
+      <div class="result-label" id="result-label">Nombre de circuits requis</div>
+      <div class="result-details">
+        <div class="detail-item">
+          <div class="detail-val" id="d-blocking">—</div>
+          <div class="detail-key">Blocage réel</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-val" id="d-traffic">—</div>
+          <div class="detail-key">Trafic (Erl)</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-val" id="d-util">—</div>
+          <div class="detail-key">Utilisation</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:16px 20px">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="util-bar"></div>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#999;margin-top:5px;letter-spacing:0.06em">
+        Taux d'utilisation des canaux
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- QUICK TABLE -->
+
+  <div class="card animate-in" style="animation-delay:.16s">
+    <div class="card-header">
+      <div class="icon">≡</div>
+      <h3>Table Erlang B — Nombre de canaux requis</h3>
+    </div>
+    <div class="card-body" style="padding:0">
+      <div class="table-wrapper">
+        <table id="quick-table">
+          <thead>
+            <tr>
+              <th>Trafic A (Erl)</th>
+              <th>B = 0.1%</th>
+              <th>B = 0.5%</th>
+              <th>B = 1%</th>
+              <th>B = 2%</th>
+              <th>B = 5%</th>
+              <th>B = 10%</th>
+            </tr>
+          </thead>
+          <tbody id="quick-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== TAB: SIMULATION ========== -->
+
+<div id="tab-sim" class="tab-panel">
+  <div class="calc-grid">
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">⊙</div>
+        <h3>Paramètres Monte Carlo</h3>
+      </div>
+      <div class="card-body">
+        <div class="field-group">
+          <label>Intensité de trafic A <span class="hint">— Erlang</span></label>
+          <div class="unit-row">
+            <input type="number" id="sim-traffic" value="5" min="0.1" max="100" step="0.1">
+            <span class="unit-label">Erl</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Nombre de canaux N</label>
+          <div class="unit-row">
+            <input type="number" id="sim-channels" value="9" min="1" max="200" step="1">
+            <span class="unit-label">can.</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Nombre d'appels simulés</label>
+          <div class="unit-row">
+            <input type="number" id="sim-calls" value="100000" min="1000" max="1000000" step="1000">
+            <span class="unit-label">appels</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="runSimulation()">▶ Lancer la simulation</button>
+        </div>
+      </div>
+    </div>
+
+```
+<div class="card">
+  <div class="card-header">
+    <div class="icon">◎</div>
+    <h3>Résultats de simulation</h3>
+  </div>
+  <div class="card-body" style="padding:0">
+    <div class="result-panel" id="sim-result-panel">
+      <div class="result-status status-idle" id="sim-status">⊙ Simulation non démarrée</div>
+      <div class="result-main">
+        <div class="result-number" id="sim-result-number">—</div>
+        <div class="result-unit">%</div>
+      </div>
+      <div class="result-label">Probabilité de rejet simulée</div>
+      <div class="result-details">
+        <div class="detail-item">
+          <div class="detail-val" id="sim-erlang-b">—</div>
+          <div class="detail-key">Erlang B théorique</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-val" id="sim-rejected">—</div>
+          <div class="detail-key">Appels rejetés</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-val" id="sim-error">—</div>
+          <div class="detail-key">Écart relatif</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <div class="card-header">
+      <div class="icon">≋</div>
+      <h3>Historique des simulations</h3>
+    </div>
+    <div class="card-body" style="padding:0">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Trafic A (Erl)</th>
+              <th>Canaux N</th>
+              <th>Appels simulés</th>
+              <th>B simulé (%)</th>
+              <th>B Erlang (%)</th>
+              <th>Écart</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="sim-history-body">
+            <tr><td colspan="8" style="text-align:center;color:#aaa;padding:20px;font-style:italic">Aucune simulation effectuée</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB: COMPARATIF ========== -->
+
+<div id="tab-compare" class="tab-panel">
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">⊜</div>
+      <h3>Tableau comparatif : Simulation vs Table d'Erlang</h3>
+    </div>
+    <div class="card-body">
+      <p class="body-text" style="margin-bottom:20px">
+        Ce tableau présente 5 cas de référence illustrant la correspondance entre les résultats obtenus par simulation Monte Carlo (100 000 appels) et les valeurs théoriques de la table d'Erlang B.
+      </p>
+      <div class="table-wrapper">
+        <table id="compare-table">
+          <thead>
+            <tr>
+              <th>Cas</th>
+              <th>Trafic A (Erl)</th>
+              <th>Canaux N</th>
+              <th>B cible (%)</th>
+              <th>B Erlang B (%)</th>
+              <th>B Simulé (%)</th>
+              <th>Écart abs.</th>
+              <th>Précision</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body">
+            <tr><td colspan="8" style="text-align:center;padding:20px;color:#aaa">
+              <button class="btn btn-primary" onclick="buildCompareTable()">▶ Générer le tableau comparatif</button>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB: ALGORITHME ========== -->
+
+<div id="tab-algo" class="tab-panel">
+  <div class="card">
+    <div class="card-header">
+      <div class="icon">⊛</div>
+      <h3>Rapport Technique — Algorithme & Méthodologie</h3>
+    </div>
+    <div class="card-body">
+
+```
+  <h2 class="section-head">1. Introduction</h2>
+  <p class="body-text">
+    Le dimensionnement des canaux télécom est un problème fondamental de la théorie du trafic. Il s'agit de déterminer le nombre minimum de circuits (canaux) nécessaires pour écouler un trafic donné en garantissant une probabilité de blocage inférieure à un seuil fixé.
+  </p>
+  <p class="body-text">
+    Le modèle utilisé est le modèle de <strong>perte d'Erlang</strong> (système M/M/N/N), qui suppose des arrivées poissonniennes, des durées d'appel exponentielles et un rejet immédiat lorsque tous les canaux sont occupés (modèle de Bernoulli–Erlang).
+  </p>
+
+  <h2 class="section-head">2. Modèle mathématique — Formule d'Erlang B</h2>
+  <p class="body-text">La probabilité de blocage d'un système à <em>N</em> canaux sous un trafic <em>A</em> (en Erlang) est donnée par :</p>
+  
+  <div class="formula-box">
+    <div class="formula">
+      B(N, A) = (Aᴺ / N!) / Σₖ₌₀ᴺ (Aᵏ / k!)
+    </div>
+    <div class="formula-caption">Formule d'Erlang B — Probabilité de perte du système M/M/N/N</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>Paramètre A</h4>
+      <p>Intensité de trafic offerte, exprimée en Erlang. A = λ × h, où λ est le taux d'arrivée et h la durée moyenne d'appel.</p>
+    </div>
+    <div class="info-card">
+      <h4>Paramètre N</h4>
+      <p>Nombre de canaux (circuits) disponibles. Chaque canal peut supporter un appel simultané.</p>
+    </div>
+    <div class="info-card">
+      <h4>Paramètre B</h4>
+      <p>Probabilité de blocage ou de rejet. Représente la fraction d'appels perdus faute de canal disponible.</p>
+    </div>
+    <div class="info-card">
+      <h4>Hypothèses</h4>
+      <p>Arrivées de Poisson, durées exponentielles (modèle M/M/N/N), files d'attente non autorisées, équilibre statistique.</p>
+    </div>
+  </div>
+
+  <h2 class="section-head">3. Algorithme de calcul récursif</h2>
+  <p class="body-text">
+    Le calcul direct de la formule pour de grandes valeurs de N produit des dépassements numériques (N! très grand). On utilise la <strong>récurrence d'Erlang</strong> :
+  </p>
+  <div class="formula-box">
+    <div class="formula">B(0, A) = 1</div>
+    <div class="formula" style="margin-top:8px">B(N, A) = (A × B(N−1, A)) / (N + A × B(N−1, A))</div>
+    <div class="formula-caption">Formule récursive — stable numériquement pour tout N</div>
+  </div>
+
+  <div class="algo-block">
+```
+
+<span class="cm">// Calcul de la probabilité de blocage B(N, A) — récursion d’Erlang</span>
+<span class="kw">function</span> <span class="fn">erlangB</span>(N, A) {
+<span class="kw">let</span> B = <span class="num">1.0</span>;                  <span class="cm">// B(0, A) = 1</span>
+<span class="kw">for</span> (<span class="kw">let</span> n = <span class="num">1</span>; n <= N; n++) {
+B = (A * B) / (n + A * B); <span class="cm">// récurrence stable</span>
+}
+<span class="kw">return</span> B;                      <span class="cm">// probabilité ∈ [0, 1]</span>
+}
+
+<span class="cm">// Recherche du nombre minimal de canaux N tel que B(N,A) ≤ B_cible</span>
+<span class="kw">function</span> <span class="fn">findChannels</span>(A, B_target) {
+<span class="kw">let</span> N = <span class="num">1</span>;
+<span class="kw">while</span> (<span class="fn">erlangB</span>(N, A) > B_target) {
+N++;
+<span class="kw">if</span> (N > <span class="num">1000</span>) <span class="kw">break</span>;      <span class="cm">// garde-fou</span>
+}
+<span class="kw">return</span> N;
+}
+</div>
+
+```
+  <h2 class="section-head">4. Simulation Monte Carlo</h2>
+  <p class="body-text">
+    La simulation Monte Carlo permet de vérifier empiriquement les résultats analytiques. Elle génère des arrivées et des durées d'appel aléatoires selon les distributions théoriques et observe le comportement du système.
+  </p>
+
+  <div class="algo-block">
+```
+
+<span class="cm">// Simulation Monte Carlo — modèle M/M/N/N</span>
+<span class="kw">function</span> <span class="fn">monteCarloSimulation</span>(A, N, nbCalls) {
+<span class="kw">const</span> mu = <span class="num">1</span> / A;             <span class="cm">// taux de service (durée norm. à 1)</span>
+<span class="kw">let</span> channels = <span class="kw">new</span> <span class="fn">Array</span>(N).fill(<span class="num">0</span>); <span class="cm">// temps de lib. de chaque canal</span>
+<span class="kw">let</span> t = <span class="num">0</span>, rejected = <span class="num">0</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < nbCalls; i++) {
+t += -Math.<span class="fn">log</span>(<span class="num">1</span> - Math.<span class="fn">random</span>()) / N; <span class="cm">// inter-arrivée exp(N)</span>
+<span class="kw">const</span> duration = -Math.<span class="fn">log</span>(<span class="num">1</span> - Math.<span class="fn">random</span>()) * (<span class="num">1</span>/mu);
+
+```
+<span class="cm">// Chercher un canal libre au temps t</span>
+<span class="kw">const</span> free = channels.<span class="fn">findIndex</span>(c => c &lt;= t);
+<span class="kw">if</span> (free &gt;= <span class="num">0</span>) {
+  channels[free] = t + duration; <span class="cm">// occuper le canal</span>
+} <span class="kw">else</span> {
+  rejected++;                     <span class="cm">// tous canaux occupés → rejet</span>
+}
+```
+
+}
+<span class="kw">return</span> rejected / nbCalls;       <span class="cm">// probabilité empirique de blocage</span>
+}
+</div>
+
+```
+  <h2 class="section-head">5. Propriétés et limites du modèle</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>Validité</h4>
+      <p>Le modèle est exact pour des sources infinies. Pour des sources finies, on utilise la formule d'Engset.</p>
+    </div>
+    <div class="info-card">
+      <h4>Précision numérique</h4>
+      <p>La récursion garantit une stabilité numérique parfaite, contrairement à l'évaluation directe avec des factorielles.</p>
+    </div>
+    <div class="info-card">
+      <h4>Convergence Monte Carlo</h4>
+      <p>L'écart type de l'estimateur est σ = √(B(1−B)/n). Avec n=100 000, σ ≈ 0.04% pour B=2%.</p>
+    </div>
+    <div class="info-card">
+      <h4>Dimensionnement pratique</h4>
+      <p>En pratique, on choisit B ∈ {0.5%, 1%, 2%} selon la qualité de service visée (GOS).</p>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+</div>
+
+</main>
+
+<footer>
+  BRAEN LANDO-ASR 3 — Outil de Dimensionnement Télécom &nbsp;·&nbsp;
+  Basé sur la Formule d'Erlang B &nbsp;·&nbsp;
+  Plateforme de <strong style="color:var(--gold)">Télécommunications & Analyse de Trafic</strong>
+</footer>
+
+<script>
+// ============================================================
+// ERLANG B — CORE MATH
+// ============================================================
+function erlangB(N, A) {
+  if (A <= 0 || N <= 0) return 0;
+  let B = 1.0;
+  for (let n = 1; n <= N; n++) {
+    B = (A * B) / (n + A * B);
+  }
+  return B;
+}
+
+function findChannels(A, Btarget) {
+  let N = 1;
+  while (erlangB(N, A) > Btarget) {
+    N++;
+    if (N > 1500) break;
+  }
+  return N;
+}
+
+function findMaxTraffic(N, Btarget, step = 0.01) {
+  let A = 0.01;
+  while (erlangB(N, A) < Btarget) {
+    A += step;
+    if (A > 1000) break;
+  }
+  return Math.max(0, A - step);
+}
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  
+  if (name === 'calc') buildQuickTable();
+}
+
+// ============================================================
+// CALCULATOR
+// ============================================================
+function onInputChange() {
+  const mode = document.getElementById('calcMode').value;
+  const ef = document.getElementById('extra-field');
+  const el = document.getElementById('extra-label');
+  const eu = document.getElementById('extra-unit');
+  
+  if (mode === 'blocking') {
+    ef.style.display = 'block';
+    el.textContent = 'Nombre de canaux N';
+    eu.textContent = 'can.';
+  } else if (mode === 'traffic') {
+    ef.style.display = 'block';
+    el.textContent = 'Nombre de canaux N';
+    eu.textContent = 'can.';
+  } else {
+    ef.style.display = 'none';
+  }
+}
+
+function calculate() {
+  const A = parseFloat(document.getElementById('traffic').value);
+  const Bpct = parseFloat(document.getElementById('blocking').value);
+  const mode = document.getElementById('calcMode').value;
+  const extra = parseFloat(document.getElementById('extra-val').value) || 8;
+  
+  if (isNaN(A) || A <= 0) { alert('Trafic invalide'); return; }
+  if (isNaN(Bpct) || Bpct <= 0) { alert('Probabilité invalide'); return; }
+  
+  const Btarget = Bpct / 100;
+  let resultNum, resultUnit, resultLabel, blocReal, trafficVal, utilVal;
+
+  if (mode === 'channels') {
+    const N = findChannels(A, Btarget);
+    blocReal = (erlangB(N, A) * 100).toFixed(4);
+    resultNum = N;
+    resultUnit = 'canaux';
+    resultLabel = 'Nombre de circuits requis';
+    trafficVal = A.toFixed(2);
+    utilVal = ((A * (1 - erlangB(N, A))) / N * 100).toFixed(1);
+  } else if (mode === 'blocking') {
+    const N = extra;
+    const B = erlangB(N, A);
+    blocReal = (B * 100).toFixed(4);
+    resultNum = (B * 100).toFixed(4);
+    resultUnit = '%';
+    resultLabel = 'Probabilité de blocage calculée';
+    trafficVal = A.toFixed(2);
+    utilVal = ((A * (1 - B)) / N * 100).toFixed(1);
+  } else {
+    const N = extra;
+    const Amax = findMaxTraffic(N, Btarget);
+    blocReal = Bpct.toFixed(3);
+    resultNum = Amax.toFixed(2);
+    resultUnit = 'Erl';
+    resultLabel = 'Trafic maximal supporté';
+    trafficVal = Amax.toFixed(2);
+    utilVal = ((Amax * (1 - Btarget)) / N * 100).toFixed(1);
+  }
+
+  document.getElementById('result-number').textContent = resultNum;
+  document.getElementById('result-unit').textContent = resultUnit;
+  document.getElementById('result-label').textContent = resultLabel;
+  document.getElementById('d-blocking').textContent = blocReal + '%';
+  document.getElementById('d-traffic').textContent = trafficVal;
+  document.getElementById('d-util').textContent = utilVal + '%';
+  
+  const util = parseFloat(utilVal);
+  document.getElementById('util-bar').style.width = Math.min(util, 100) + '%';
+  
+  const statusEl = document.getElementById('result-status');
+  if (util > 85) {
+    statusEl.className = 'result-status status-warn';
+    statusEl.textContent = '⚠ Utilisation élevée';
+  } else {
+    statusEl.className = 'result-status status-ok';
+    statusEl.textContent = '✓ Calcul réussi';
+  }
+}
+
+function resetForm() {
+  document.getElementById('traffic').value = 5;
+  document.getElementById('blocking').value = 2;
+  document.getElementById('calcMode').value = 'channels';
+  document.getElementById('result-number').textContent = '—';
+  document.getElementById('result-unit').textContent = 'canaux';
+  document.getElementById('result-label').textContent = 'Nombre de circuits requis';
+  document.getElementById('d-blocking').textContent = '—';
+  document.getElementById('d-traffic').textContent = '—';
+  document.getElementById('d-util').textContent = '—';
+  document.getElementById('util-bar').style.width = '0%';
+  document.getElementById('result-status').className = 'result-status status-idle';
+  document.getElementById('result-status').textContent = '⊙ En attente de calcul';
+  onInputChange();
+}
+
+// ============================================================
+// QUICK TABLE
+// ============================================================
+function buildQuickTable() {
+  const trafficValues = [0.5, 1, 2, 3, 5, 8, 10, 15, 20, 30];
+  const blockingValues = [0.001, 0.005, 0.01, 0.02, 0.05, 0.10];
+  const tbody = document.getElementById('quick-table-body');
+  tbody.innerHTML = '';
+  
+  trafficValues.forEach(A => {
+    const tr = document.createElement('tr');
+    let cells = `<td><strong>${A}</strong></td>`;
+    blockingValues.forEach(B => {
+      const N = findChannels(A, B);
+      cells += `<td class="td-highlight">${N}</td>`;
+    });
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+}
+
+// ============================================================
+// MONTE CARLO SIMULATION
+// ============================================================
+let simHistory = [];
+let simCount = 0;
+
+function monteCarloSimulation(A, N, nbCalls) {
+  // Simplified but accurate simulation using channel occupancy model
+  let channels = new Float64Array(N).fill(0);
+  let t = 0;
+  let rejected = 0;
+  const lambda = N; // arrival rate normalized so A = lambda / mu = N * 1/mu = A => mu = N/A
+  const mu = N / A;
+
+  for (let i = 0; i < nbCalls; i++) {
+    // Inter-arrival time (exponential with rate N, so mean 1/N)
+    t += -Math.log(1 - Math.random()) / lambda;
+    const duration = -Math.log(1 - Math.random()) / mu;
+    
+    // Find free channel
+    let free = -1;
+    for (let c = 0; c < N; c++) {
+      if (channels[c] <= t) { free = c; break; }
+    }
+    
+    if (free >= 0) {
+      channels[free] = t + duration;
+    } else {
+      rejected++;
+    }
+  }
+  return rejected / nbCalls;
+}
+
+function runSimulation() {
+  const A = parseFloat(document.getElementById('sim-traffic').value);
+  const N = parseInt(document.getElementById('sim-channels').value);
+  const nbCalls = parseInt(document.getElementById('sim-calls').value);
+  
+  if (isNaN(A) || A <= 0 || isNaN(N) || N <= 0) { alert('Paramètres invalides'); return; }
+  
+  document.getElementById('sim-status').textContent = '⊙ Simulation en cours...';
+  
+  setTimeout(() => {
+    const Bsim = monteCarloSimulation(A, N, nbCalls);
+    const Btheory = erlangB(N, A);
+    const error = Math.abs(Bsim - Btheory) / (Btheory > 0 ? Btheory : 1) * 100;
+    
+    simCount++;
+    const Bsim_pct = (Bsim * 100).toFixed(4);
+    const Bth_pct = (Btheory * 100).toFixed(4);
+    const err_pct = error.toFixed(2);
+    
+    document.getElementById('sim-result-number').textContent = Bsim_pct;
+    document.getElementById('sim-erlang-b').textContent = Bth_pct + '%';
+    document.getElementById('sim-rejected').textContent = Math.round(Bsim * nbCalls);
+    document.getElementById('sim-error').textContent = err_pct + '%';
+    
+    const statusEl = document.getElementById('sim-status');
+    statusEl.className = error < 10 ? 'result-status status-ok' : 'result-status status-warn';
+    statusEl.textContent = error < 10 ? '✓ Convergence satisfaisante' : '⚠ Écart notable';
+    
+    // Add to history
+    simHistory.unshift({ id: simCount, A, N, nbCalls, Bsim: Bsim_pct, Btheory: Bth_pct, error: err_pct });
+    
+    const tbody = document.getElementById('sim-history-body');
+    tbody.innerHTML = '';
+    simHistory.slice(0, 10).forEach(r => {
+      const errNum = parseFloat(r.error);
+      const badge = errNum < 5 ? `<span class="badge badge-green">≤5%</span>` : `<span class="badge badge-red">${r.error}%</span>`;
+      tbody.innerHTML += `<tr>
+        <td>${r.id}</td>
+        <td>${r.A}</td>
+        <td>${r.N}</td>
+        <td>${r.nbCalls.toLocaleString()}</td>
+        <td class="td-highlight">${r.Bsim}%</td>
+        <td>${r.Btheory}%</td>
+        <td>${r.error}%</td>
+        <td>${badge}</td>
+      </tr>`;
+    });
+  }, 50);
+}
+
+// ============================================================
+// COMPARE TABLE
+// ============================================================
+function buildCompareTable() {
+  const cases = [
+    { A: 2,  N: 5,  Btarget: 2,   label: 'Petit réseau' },
+    { A: 5,  N: 9,  Btarget: 2,   label: 'Bureau moyen' },
+    { A: 10, N: 15, Btarget: 2,   label: 'PABX standard' },
+    { A: 20, N: 27, Btarget: 2,   label: 'Grand central' },
+    { A: 50, N: 61, Btarget: 2,   label: 'Réseau mobile' },
+  ];
+  
+  const tbody = document.getElementById('compare-body');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:#888">⊙ Génération en cours...</td></tr>';
+  
+  setTimeout(() => {
+    tbody.innerHTML = '';
+    cases.forEach((c, i) => {
+      const Bth = erlangB(c.N, c.A);
+      const Bsim = monteCarloSimulation(c.A, c.N, 100000);
+      const Bth_pct = (Bth * 100).toFixed(4);
+      const Bsim_pct = (Bsim * 100).toFixed(4);
+      const diff = Math.abs(Bth - Bsim) * 100;
+      const diff_pct = diff.toFixed(4);
+      const prec = diff < 0.05 ? `<span class="badge badge-green">Excellent</span>` : `<span class="badge badge-red">Acceptable</span>`;
+      
+      tbody.innerHTML += `<tr>
+        <td><strong>${i+1}</strong> — ${c.label}</td>
+        <td>${c.A} Erl</td>
+        <td>${c.N}</td>
+        <td>${c.Btarget}%</td>
+        <td class="td-highlight">${Bth_pct}%</td>
+        <td>${Bsim_pct}%</td>
+        <td>${diff_pct}%</td>
+        <td>${prec}</td>
+      </tr>`;
+    });
+  }, 100);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildQuickTable();
+onInputChange();
+</script>
+
+</body>
+</html>
